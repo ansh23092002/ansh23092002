@@ -1,103 +1,89 @@
-![Developer Banner](https://t3.ftcdn.net/jpg/08/86/49/54/360_F_886495498_14NHE9pzw6B7SGoU5Sxb4leA8gpXYDpz.jpg)
-
-<h1 align="center">Hi 👋, I'm Ansh Sharma</h1>
-<h3 align="center">🚀 Frontend Developer | React & Next.js</h3>
-
-<img align="right" width="250" src="https://owlbertsio-resized.s3.amazonaws.com/Popper.psd.full.png" alt="Developer Illustration"/>
-
----
-
-## 👨‍💻 About Me  
-
-I'm a **Frontend Developer** focused on building modern, responsive, and scalable web applications using **React** and **Next.js**.  
-I enjoy turning complex requirements into clean, user-friendly interfaces.
-
-- 💻 Strong in React, Next.js & Tailwind CSS  
-- ⚡ Learning advanced Next.js (App Router), backend integration & databases  
-- 🎯 Goal: Work on real-world products that solve meaningful problems  
-- 📈 Always improving code quality, performance & UI/UX  
-
-📌 **Open for Frontend Developer roles & Freelance projects**
-
----
-
-## 🛠 Tech Stack  
-
-### Frontend
-<p>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" width="45"/> 
-  <img src="https://cdn.worldvectorlogo.com/logos/nextjs-2.svg" width="45"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" width="45"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" width="45"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" width="45"/>
-  <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" width="45"/>
+<p align="center">
+  <img src="assets/readme/room.svg" width="100%" alt="Animated pixel room of Ansh Sharma, Full Stack Developer" />
+  <br />
+  <sub>The window shows today's weather, the monitor scrolls my latest commits, and the shelf holds a book for each language I use most.</sub>
 </p>
 
-### Backend & Database (Learning)
-<p>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original-wordmark.svg" width="45"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" width="45"/>
-</p>
+# Ansh Sharma, Full Stack Developer
 
-### Tools & Platforms
-<p>
-  <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" width="45"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" width="45"/>
-  <img src="https://vitejs.dev/logo.svg" width="45"/>
-</p>
+I build web platforms end to end: Next.js interfaces, Node.js APIs, and the servers they run on. I led **CGMSC EMSA**, the platform that runs medical equipment and inventory operations for the Government of Chhattisgarh. I now work full-time at **Ailifebot**.
 
----
+**Open to full stack and frontend roles, and freelance projects.**
 
-## 🚀 Featured Projects  
+[Email](mailto:anshsharma7400@gmail.com) · [LinkedIn](https://linkedin.com/in/ansh-sharma) · [Resume (PDF)](public/resume.pdf)
 
-### 🔥 Zenzy Web — Next.js Application  
-🌐 Live Demo: https://zenzy-web.vercel.app  
+<img src="assets/readme/stats.svg" width="100%" alt="45% faster first load on the CGMSC platform, 35% less API traffic on FuelTrack, 7 products live, 2+ years full-time experience" />
 
-A modern and responsive web application built with **Next.js**, focusing on performance, scalability, and clean UI design.
+<h2><img src="assets/readme/h-projects.svg" width="100%" alt="Projects" /></h2>
 
-**Tech Stack:** Next.js, Tailwind CSS, JavaScript  
-**Key Highlights:**
-- App Router based architecture  
-- SEO-friendly pages  
-- Fully responsive layout  
-- Clean and modular component structure  
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://cgmsc.gov.in/Emsa"><img src="public/projects/cgmsc-emis.webp" width="100%" alt="CGMSC EMSA screenshot" /></a>
+      <h3><a href="https://cgmsc.gov.in/Emsa">CGMSC EMSA</a></h3>
+      <p>State medical equipment and inventory platform. Moving the old frontend to Next.js SSR made the first load 45% faster.</p>
+      <p><sub>Project Owner · Next.js, Node.js, SQL Server, MySQL</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://theearthcarefoundation.org"><img src="public/projects/earth-care.webp" width="100%" alt="Earth Care Foundation screenshot" /></a>
+      <h3><a href="https://theearthcarefoundation.org">Earth Care Foundation</a></h3>
+      <p>NGO portal for scholarship applications and donations, with PhonePe payments and automatic reconciliation.</p>
+      <p><sub>Lead Engineer · React, Node.js, Express, PhonePe API</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://fueltrack.in"><img src="public/projects/fueltrack.webp" width="100%" alt="FuelTrack screenshot" /></a>
+      <h3><a href="https://fueltrack.in">FuelTrack</a></h3>
+      <p>Fleet and fuel dashboard with live monitoring. SWR caching cut redundant API traffic by 35%.</p>
+      <p><sub>Frontend Architect · Next.js, SWR, Tailwind CSS</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://www.jaimatadiconstruction.in"><img src="public/projects/jai-mata-di.webp" width="100%" alt="Jai Matadi Constructions screenshot" /></a>
+      <h3><a href="https://www.jaimatadiconstruction.in">Jai Matadi Constructions</a></h3>
+      <p>Website for a PWD-empanelled construction firm, with a showcase of 50+ projects and a quote-request flow.</p>
+      <p><sub>Full Stack · Next.js, SEO</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://zenzy-web.vercel.app"><img src="public/projects/zenzy.jpg" width="100%" alt="Zenzy Web screenshot" /></a>
+      <h3><a href="https://zenzy-web.vercel.app">Zenzy Web</a></h3>
+      <p>Video-led landing experience for a gaming platform, built on the Next.js App Router.</p>
+      <p><sub>Full Stack · Next.js, TypeScript, Tailwind CSS</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://www.aarceecasting.com"><img src="public/projects/aarcee-casting.webp" width="100%" alt="Aarcee Casting screenshot" /></a>
+      <h3><a href="https://www.aarceecasting.com">Aarcee Casting</a></h3>
+      <p>Website and responsive product catalogue for a casting manufacturer.</p>
+      <p><sub>Frontend Engineer · React, Tailwind CSS</sub></p>
+    </td>
+  </tr>
+</table>
 
----
+<h2><img src="assets/readme/h-activity.svg" width="100%" alt="Activity" /></h2>
 
-### 🎯 Movementor — Fitness Web App  
-🌐 Live Demo: https://movemetorformgym.netlify.app  
+<img src="assets/readme/activity.svg" width="100%" alt="My GitHub contributions over the last 26 weeks" />
 
-A fitness-focused web app designed to help gym users track workouts and improve performance.
+<h2><img src="assets/readme/h-experience.svg" width="100%" alt="Experience" /></h2>
 
-**Tech Stack:** React, Tailwind CSS  
-**Features:**
-- Responsive UI  
-- Performance-focused layout  
-- Clean component-based design  
+| When | Role | What I did |
+| :-- | :-- | :-- |
+| Sep 2025 to now | **Full Stack Developer**, Ailifebot | Built role-secured REST APIs and Loop-in, an in-house video conferencing app. Automated AWS releases, cutting manual release work by 40%. |
+| Aug 2024 to Aug 2025 | **Frontend Developer**, Inext Software Solutions | Built a shared UI component library for enterprise dashboards that sped up sprint delivery by 25%. |
+| Oct 2023 to Mar 2024 | **Frontend Intern**, Xtention Crew Technologies | Built a real-time chat module in React and Vue. |
 
----
+<h2><img src="assets/readme/h-stack.svg" width="100%" alt="Stack" /></h2>
 
-### 🏭 Aarcee Casting — Business Website  
-🔗 Live Demo: https://www.aarceecasting.com
+<img src="assets/readme/stack.svg" width="100%" alt="Scrolling list of the technologies in the table below" />
 
+| Area | Tools |
+| :-- | :-- |
+| Languages | JavaScript, TypeScript, SQL, HTML, CSS |
+| Frontend | React, Next.js, Vue, Redux Toolkit, Tailwind CSS, SWR |
+| Backend | Node.js, Express, REST APIs, WebRTC, PhonePe API |
+| Database | MySQL, SQL Server, MongoDB, Redis |
+| Security | JWT, Google OAuth2, RBAC |
+| DevOps | AWS EC2, Nginx, PM2, Docker, CI/CD, Git, Linux |
 
-A professional industrial website developed for a casting manufacturing company.
-
-**Tech Stack:** React, Tailwind CSS  
-**Highlights:**
-- Business-oriented UI  
-- Responsive design  
-- Production-ready layout  
-
-
----
-
-## 🧠 Skills Overview  
-
-```js
-const skills = {
-  frontend: ["React", "Next.js", "Tailwind CSS"],
-     ["JavaScript", "HTML", "CSS"],
-  learning: ["TypeScript", "Node.js", "MySQL","AWS","CI CD"],
-  tools: ["Git", "Vite", "Linux"],
-};
+**Education:** B.Tech in Computer Science & Engineering, Rungta College of Engineering & Technology (CSVTU), 2025
