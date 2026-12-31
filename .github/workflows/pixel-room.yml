@@ -2,7 +2,7 @@ name: Update pixel room
 
 on:
   schedule:
-    - cron: "30 2 * * *" # every day, 8:00 AM IST
+    - cron: "7 * * * *" # every hour, so the window matches the current weather
   workflow_dispatch:
 
 permissions:

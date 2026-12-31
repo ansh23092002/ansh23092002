@@ -4,7 +4,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 
 const USER = "ansh23092002";
 const NAME = "ANSH SHARMA";
-const WEATHER_AT = { latitude: 21.25, longitude: 81.63 }; // Raipur. Change this to your city.
+const WEATHER_AT = { city: "Raipur", latitude: 21.25, longitude: 81.63 }; // Change this to your city.
 const OUT = new URL("../assets/readme/", import.meta.url);
 
 const MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace";
@@ -55,11 +55,11 @@ async function getActivity() {
 async function getWeather() {
   const { latitude, longitude } = WEATHER_AT;
   const { current } = await get(
-    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=weather_code,temperature_2m`,
+    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=weather_code,temperature_2m,is_day`,
   );
   const c = current.weather_code;
-  const kind = c >= 95 ? "storm" : (c >= 71 && c <= 77) || c === 85 || c === 86 ? "snow" : c >= 51 ? "rain" : c >= 2 ? "cloud" : "clear";
-  return { kind, temp: Math.round(current.temperature_2m) };
+  const kind = c >= 95 ? "storm" : (c >= 71 && c <= 77) || c === 85 || c === 86 ? "snow" : c >= 51 ? "rain" : c >= 3 ? "cloud" : c === 2 ? "partly cloudy" : "clear";
+  return { kind, isDay: current.is_day === 1, temp: Math.round(current.temperature_2m) };
 }
 
 /* ---------- drawing ---------- */
@@ -95,22 +95,26 @@ const svg = (w, h, title, css, body) =>
   `<style>text{font-family:${MONO}}${css}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>` +
   `<clipPath id="card"><rect width="${w}" height="${h}" rx="14"/></clipPath><g clip-path="url(#card)" shape-rendering="crispEdges">${body}</g></svg>\n`;
 
-function sky(kind) {
-  const gloomy = kind !== "clear";
-  let s = rect(6, 9, 34, 24, "#10203f");
-  for (const [x, y, d] of [[9, 12, 0], [17, 18, 1], [14, 27, 2], [27, 13, 1.5], [36, 20, 0.6], [30, 28, 2.4]])
-    s += rect(x, y, 1, 1, "#fff", `class="star" style="animation-delay:-${d}s"`);
-  s += `<path d="M31 12h3v1h-1v3h3v-1h1v2h-1v1h-4v-1h-1z" fill="#f7eccb"/>`;
-  s += `<g class="day">${rect(6, 9, 34, 24, gloomy ? "#7f98a8" : "#73bfe6")}${gloomy ? "" : `${rect(10, 12, 6, 6, "#ffd75e")}${rect(11, 11, 4, 8, "#ffd75e")}`}</g>`;
-  s += `<g>${rect(6, 28, 6, 5, "#17323a")}${rect(12, 25, 5, 8, "#1b3a42")}${rect(17, 29, 8, 4, "#17323a")}${rect(25, 24, 5, 9, "#1b3a42")}${rect(30, 27, 10, 6, "#17323a")}`;
-  for (const [x, y] of [[13, 27], [15, 29], [26, 26], [28, 29], [32, 29], [36, 30], [8, 30]]) s += rect(x, y, 1, 1, "#ffd75e");
-  s += "</g>";
-  if (gloomy) {
-    const tone = kind === "cloud" ? "#dbe4e8" : "#9aa9b1";
+function sky({ kind, isDay }) {
+  const wet = ["rain", "storm", "snow"].includes(kind);
+  const open = kind === "clear" || kind === "partly cloudy"; // sun, moon and stars are visible
+  const color = isDay ? (open ? "#73bfe6" : wet ? "#5f7888" : "#8fa7b5") : open ? "#10203f" : wet ? "#141c2b" : "#1c2738";
+  let s = rect(6, 9, 34, 24, color);
+  if (open && isDay) s += rect(10, 12, 6, 6, "#ffd75e") + rect(11, 11, 4, 8, "#ffd75e") + rect(9, 13, 8, 4, "#ffd75e");
+  if (open && !isDay) {
+    for (const [x, y, d] of [[9, 12, 0], [17, 18, 1], [14, 23, 2], [27, 13, 1.5], [36, 20, 0.6], [21, 11, 2.4]])
+      s += rect(x, y, 1, 1, "#fff", `class="star" style="animation-delay:-${d}s"`);
+    s += `<path d="M31 12h3v1h-1v3h3v-1h1v2h-1v1h-4v-1h-1z" fill="#f7eccb"/>`;
+  }
+  const [far, near] = isDay ? ["#3d6470", "#47717d"] : ["#17323a", "#1b3a42"];
+  s += rect(6, 28, 6, 5, far) + rect(12, 25, 5, 8, near) + rect(17, 29, 8, 4, far) + rect(25, 24, 5, 9, near) + rect(30, 27, 10, 6, far);
+  for (const [x, y] of [[13, 27], [15, 29], [26, 26], [28, 29], [32, 29], [36, 30], [8, 30]]) s += rect(x, y, 1, 1, isDay ? "#a9cbd4" : "#ffd75e");
+  if (kind !== "clear") {
+    const tone = isDay ? (wet ? "#9aa9b1" : "#e6edf0") : wet ? "#3d4a5a" : "#56657a";
     for (const [x, y, d] of [[8, 13, 0], [24, 11, -9]])
       s += `<g class="cloud" style="animation-delay:${d}s">${rect(x, y + 1, 11, 3, tone)}${rect(x + 2, y, 6, 1, tone)}</g>`;
   }
-  if (["rain", "storm", "snow"].includes(kind)) {
+  if (wet) {
     const snow = kind === "snow";
     for (let i = 0; i < 16; i++)
       s += rect(7 + ((i * 7) % 33), 9, snow ? 1 : 0.5, snow ? 1 : 2, snow ? "#fff" : "#b9dcf2", `class="${snow ? "flake" : "drop"}" style="animation-delay:-${((i * 0.37) % 3).toFixed(2)}s"`);
@@ -119,14 +123,17 @@ function sky(kind) {
   return s;
 }
 
+const DESK_X = 8; // how far the monitor and developer sit to the right of the small computer
+
 function room({ commits, langs, weather }) {
   const css = `
-.star{animation:blink 3s steps(2) infinite}.day{animation:day 36s infinite}.cloud{animation:drift 18s ease-in-out infinite alternate}
+.star{animation:blink 3s steps(2) infinite}.cloud{animation:drift 18s ease-in-out infinite alternate}
 .drop{animation:fall .9s linear infinite}.flake{animation:fall 3s linear infinite}.bolt{animation:bolt 5s steps(1) infinite}
+.data{stroke-dasharray:2 10;animation:data 1.2s linear infinite}.spark{animation:blink 2.4s steps(2) infinite}
 .steam{animation:steam 2.6s linear infinite}.led{animation:blink 1.4s steps(2) infinite}.neon{animation:neon 7s infinite}
 .tail{transform-origin:25px 56px;animation:tail .35s ease-in-out infinite alternate}.head{animation:bob 1.6s steps(2) infinite}
 .hand{animation:bob .36s steps(2) infinite}.eye{animation:eye 4s steps(1) infinite}.log{animation:log ${commits.length * 3}s linear infinite}
-@keyframes blink{50%{opacity:.25}}@keyframes day{0%,38%{opacity:1}50%,88%{opacity:0}100%{opacity:1}}@keyframes drift{to{transform:translateX(7px)}}
+@keyframes data{to{stroke-dashoffset:-12}}@keyframes blink{50%{opacity:.25}}@keyframes drift{to{transform:translateX(7px)}}
 @keyframes fall{to{transform:translateY(25px)}}@keyframes bolt{0%,8%,14%{opacity:0}4%,10%{opacity:1}}@keyframes steam{from{transform:translateY(1px);opacity:.8}to{transform:translateY(-4px);opacity:0}}
 @keyframes neon{0%,90%,94%,100%{opacity:1}92%,96%{opacity:.45}}@keyframes tail{from{transform:rotate(20deg)}to{transform:rotate(50deg)}}
 @keyframes bob{50%{transform:translateY(.5px)}}@keyframes eye{94%{opacity:0}}@keyframes log{to{transform:translateY(-${commits.length * 19}px)}}`;
@@ -137,7 +144,7 @@ function room({ commits, langs, weather }) {
   for (let r = 0; r < 4; r++) for (let x = -(r * 13) % 28; x < 140; x += 28) s += rect(x, 65 + r * 4, 26, 0.5, "#493327");
 
   // window, weather
-  s += rect(4, 7, 38, 28, "#d9c6a0") + `<g clip-path="url(#pane)">${sky(weather.kind)}</g>` + rect(22.5, 9, 1, 24, "#d9c6a0") + rect(6, 20.5, 34, 1, "#d9c6a0") + rect(2, 34, 42, 2, "#b99b68");
+  s += rect(4, 7, 38, 28, "#d9c6a0") + `<g clip-path="url(#pane)">${sky(weather)}</g>` + rect(22.5, 9, 1, 24, "#d9c6a0") + rect(6, 20.5, 34, 1, "#d9c6a0") + rect(2, 34, 42, 2, "#b99b68");
   const temp = `${weather.temp}`;
   s += rect(20, 39, textWidth(temp, 1) + 9, 11, "#1a2529") + pixelText(temp, 22, 41, 1, GOLD) + `<path d="M${24 + textWidth(temp, 1)} 41h3v3h-3zm1 1v1h1v-1z" fill="${GOLD}" fill-rule="evenodd"/>`;
 
@@ -167,9 +174,19 @@ function room({ commits, langs, weather }) {
   s += `<g class="head">${rect(33, 48, 8, 7, "#dc9a4c")}${rect(41, 51, 3, 3.5, "#f6e3c3")}${rect(43, 50.5, 1.5, 1.5, "#1d2426")}${rect(41, 54.5, 1.5, 2, "#ee7f8b")}${rect(38.5, 50, 1, 1, "#1d2426", 'class="eye"')}${rect(33, 48, 3, 6, "#80481f")}${rect(34, 47, 3, 1, "#80481f")}</g>`;
   s += rect(33, 55, 5, 1, "#d8404a") + rect(36, 56, 1, 1, GOLD);
 
-  // rug, desk, monitor
-  s += rect(44, 67, 62, 7, "#7a3140") + rect(46, 68, 58, 5, "#8f3d4d") + rect(48, 70, 54, 1, GOLD);
-  s += rect(46, 49, 58, 3, "#9a6c3e") + rect(46, 52, 58, 1, "#75502c") + rect(48, 53, 2, 12, "#75502c") + rect(100, 53, 2, 12, "#75502c");
+  // rug, network cable from the rack to both computers, desk
+  s += rect(50, 67, 62, 7, "#7a3140") + rect(52, 68, 58, 5, "#8f3d4d") + rect(54, 70, 54, 1, GOLD);
+  for (const d of ["M120 58H115.5V64H52V52", "M120 60H117V65.5H95V52"])
+    s += `<path d="${d}" fill="none" stroke="#2b7fa3" stroke-width="1"/><path class="data" d="${d}" fill="none" stroke="#a6ecff" stroke-width="1"/>`;
+  s += rect(119, 57, 2, 4, "#7c8b91");
+  s += rect(45, 49, 67, 3, "#9a6c3e") + rect(45, 52, 67, 1, "#75502c") + rect(47, 53, 2, 12, "#75502c") + rect(108, 53, 2, 12, "#75502c");
+
+  // small computer
+  s += rect(46, 34, 11, 12, "#e9dfcb") + rect(46, 45, 11, 1, "#c4b699") + rect(47, 35, 9, 9, "#1f1a17") + rect(49, 46, 5, 1, "#c4b699") + rect(47, 47, 9, 2, "#e9dfcb") + rect(48, 47.7, 5, 0.6, "#a89a7d");
+  s += `<path class="spark" d="M51.5 36.5v6M48.5 39.5h6M49.4 37.4l4.2 4.2M53.6 37.4l-4.2 4.2" stroke="#d97757" stroke-width=".8" shape-rendering="auto"/>`;
+
+  // monitor, coffee and developer
+  s += `<g transform="translate(${DESK_X} 0)">`;
   s += rect(50, 20, 47, 25, "#0f1618") + rect(51, 21, 45, 23, "#0b2030") + rect(71, 45, 5, 3, "#0f1618") + rect(66, 48, 15, 1, "#0f1618");
   s += "@@LOG@@";
   s += rect(98, 45, 4, 4, "#f1e7d2") + rect(102, 46, 1, 2, "#f1e7d2") + rect(98.5, 45, 3, 0.8, "#a8662f");
@@ -181,14 +198,16 @@ function room({ commits, langs, weather }) {
   s += `<g class="head">${rect(71, 49, 5, 3, "#c98f62")}${rect(69, 42, 9, 8, "#1b1512")}${rect(70, 41, 7, 1, "#1b1512")}${rect(68, 45, 1, 3, "#c98f62")}${rect(78, 45, 1, 3, "#c98f62")}${rect(67, 43, 1.5, 5, "#e9eef0")}${rect(78.5, 43, 1.5, 5, "#e9eef0")}${rect(68, 40, 11, 1, "#e9eef0")}</g>`;
   s += rect(66, 55, 15, 11, "#3b4a50") + rect(67, 56, 13, 9, "#46575e") + rect(72.5, 66, 2, 3, "#12191c") + rect(67, 69, 13, 1, "#12191c") + rect(67, 70, 1.5, 1.5, "#12191c") + rect(78.5, 70, 1.5, 1.5, "#12191c");
 
-  const lines = commits.map((c, i) => `<text x="314" y="${142 + i * 19}" font-size="11.5" fill="#8fe3ad" xml:space="preserve"><tspan fill="${GOLD}">* </tspan>${esc(cut(c, 34))}</text>`).join("");
-  const log = `</g><g clip-path="url(#screen)"><g class="log">${lines}<g transform="translate(0 ${commits.length * 19})">${lines}</g></g></g><g transform="scale(6)">`;
+  s += "</g>";
+
+  const lines = commits.map((c, i) => `<text x="${314 + DESK_X * 6}" y="${142 + i * 19}" font-size="11.5" fill="#8fe3ad" xml:space="preserve"><tspan fill="${GOLD}">* </tspan>${esc(cut(c, 34))}</text>`).join("");
+  const log = `</g></g><g clip-path="url(#screen)"><g class="log">${lines}<g transform="translate(0 ${commits.length * 19})">${lines}</g></g></g><g transform="scale(6)"><g transform="translate(${DESK_X} 0)">`;
   const spines = langs.map((lang, i) => {
     const x = (109 + i * 5 + 2.3) * 6;
     return `<text transform="translate(${x + 4} 240) rotate(-90)" font-size="12" font-weight="700" fill="${lang === "JavaScript" || lang === "Shell" ? "#1d2426" : "#fff"}">${esc(cut(lang, 11))}</text>`;
   }).join("");
-  const defs = `<clipPath id="pane"><rect x="6" y="9" width="34" height="24"/></clipPath><clipPath id="screen"><rect x="306" y="126" width="270" height="138"/></clipPath>`;
-  return svg(840, 480, `Animated pixel room of Ansh Sharma. Weather: ${weather.kind}, ${weather.temp} degrees. Shelf: ${langs.join(", ")}.`, css, `${defs}<g transform="scale(6)">${s.replace("@@LOG@@", () => log)}</g>${spines}`);
+  const defs = `<clipPath id="pane"><rect x="6" y="9" width="34" height="24"/></clipPath><clipPath id="screen"><rect x="${306 + DESK_X * 6}" y="126" width="270" height="138"/></clipPath>`;
+  return svg(840, 480, `Animated pixel room of Ansh Sharma. Weather in ${WEATHER_AT.city}: ${weather.kind}, ${weather.isDay ? "day" : "night"}, ${weather.temp} degrees. Shelf: ${langs.join(", ")}. A cable links the server to the desk, where a second computer runs.`, css, `${defs}<g transform="scale(6)">${s.replace("@@LOG@@", () => log)}</g>${spines}`);
 }
 
 function activity({ days, total, best }) {
@@ -208,12 +227,12 @@ function activity({ days, total, best }) {
 }
 
 function stats() {
-  const items = [["45%", "faster first load,", "CGMSC platform"], ["35%", "less API traffic,", "FuelTrack"], ["7", "products live", "in production"], ["2+", "years full-time", "experience"]];
+  const items = [["45%", "faster first load,", "CGMSC platform"], ["35%", "less API traffic,", "FuelTrack"], ["7+", "products live", "in production"], ["2+", "years full-time", "experience"]];
   const s = items.map(([n, a, b], i) => {
     const x = 28 + i * 204;
     return pixelText(n, x, 28, 6, i % 2 ? GOLD : "#f4f7f8") + `<text x="${x}" y="102" font-size="16" fill="#a9b5b9">${a}</text><text x="${x}" y="124" font-size="16" fill="#a9b5b9">${b}</text>`;
   }).join("");
-  return svg(840, 148, "45% faster first load on the CGMSC platform, 35% less API traffic on FuelTrack, 7 products live, 2+ years full-time experience", "", rect(0, 0, 840, 148, "#1d2426") + s);
+  return svg(840, 148, "45% faster first load on the CGMSC platform, 35% less API traffic on FuelTrack, 7+ products live, 2+ years full-time experience", "", rect(0, 0, 840, 148, "#1d2426") + s);
 }
 
 const header = (title) =>
@@ -225,7 +244,7 @@ const header = (title) =>
 const [commits, langs, weather, act] = await Promise.all([getCommits(), getLanguages(), getWeather(), getActivity()]);
 if (!commits.length) throw new Error("No public commits found");
 const files = { "room.svg": room({ commits, langs, weather }), "activity.svg": activity(act), "stats.svg": stats() };
-for (const t of ["Projects", "Activity", "Experience", "Stack"]) files[`h-${t.toLowerCase()}.svg`] = header(t);
+for (const [name, title] of [["projects", "7+ Projects"], ["activity", "Activity"], ["experience", "Experience"], ["stack", "Stack"]]) files[`h-${name}.svg`] = header(title);
 await mkdir(OUT, { recursive: true });
 await Promise.all(Object.entries(files).map(([name, body]) => writeFile(new URL(name, OUT), body)));
 console.log({ commits, langs, weather, total: act.total, best: act.best });

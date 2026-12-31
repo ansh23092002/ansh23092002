@@ -1,7 +1,7 @@
 <p align="center">
   <img src="assets/readme/room.svg" width="100%" alt="Animated pixel room of Ansh Sharma, Full Stack Developer" />
   <br />
-  <sub>The window shows today's weather, the monitor scrolls my latest commits, and the shelf holds a book for each language I use most.</sub>
+  <sub>The window shows the current weather in Raipur, day or night, the monitor scrolls my latest commits, a server cable feeds the two computers on my desk, and the shelf holds a book for each language I use most.</sub>
 </p>
 
 # Ansh Sharma, Full Stack Developer
@@ -12,9 +12,11 @@ I build web platforms end to end: Next.js interfaces, Node.js APIs, and the serv
 
 [Email](mailto:anshsharma7400@gmail.com) · [LinkedIn](https://linkedin.com/in/ansh-sharma) · [Resume (PDF)](public/resume.pdf)
 
-<img src="assets/readme/stats.svg" width="100%" alt="45% faster first load on the CGMSC platform, 35% less API traffic on FuelTrack, 7 products live, 2+ years full-time experience" />
+<img src="assets/readme/stats.svg" width="100%" alt="45% faster first load on the CGMSC platform, 35% less API traffic on FuelTrack, 7+ products live, 2+ years full-time experience" />
 
-<h2><img src="assets/readme/h-projects.svg" width="100%" alt="Projects" /></h2>
+<h2><img src="assets/readme/h-projects.svg" width="100%" alt="7+ Projects" /></h2>
+
+**7+ products live in production.** Here are six of them.
 
 <table>
   <tr>
