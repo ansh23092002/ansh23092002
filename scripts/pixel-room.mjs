@@ -239,11 +239,19 @@ const header = (title) =>
   svg(840, 56, title, ".cur{animation:c 1.1s steps(1) infinite}@keyframes c{50%{opacity:0}}",
     rect(0, 0, 840, 56, "#1d2426") + pixelText(">", 28, 17, 3, "#5be08a") + pixelText(title.toUpperCase(), 58, 17, 3, "#f4f7f8") + rect(64 + textWidth(title, 3), 17, 12, 21, GOLD, 'class="cur"'));
 
+// Gold button for the portfolio link, with a mouse pointer that taps it.
+function button(title) {
+  const w = textWidth(title.toUpperCase(), 3);
+  const pointer = `<g class="tap"><path transform="translate(${w + 52} 15) scale(2)" d="M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h-4v1h1v2h1v2h-2v-2h-1v-2h-1v1h-1v1h-1z" fill="#fff" stroke="#1d2426" stroke-width="1"/></g>`;
+  return svg(w + 88, 60, title, ".tap{animation:tap 1.4s steps(2) infinite}@keyframes tap{50%{transform:translate(-4px,-4px)}}.shine{animation:shine 4s linear infinite}@keyframes shine{0%,60%{transform:translateX(-80px)}100%{transform:translateX(460px)}}",
+    rect(0, 0, w + 88, 60, "#8a6d1c") + rect(0, 0, w + 88, 53, GOLD) + `<path class="shine" d="M20 0h24l-20 53h-24z" fill="#fff" opacity=".35"/>` + pixelText(title.toUpperCase(), 28, 16, 3, "#1d2426") + pointer);
+}
+
 /* ---------- write ---------- */
 
 const [commits, langs, weather, act] = await Promise.all([getCommits(), getLanguages(), getWeather(), getActivity()]);
 if (!commits.length) throw new Error("No public commits found");
-const files = { "room.svg": room({ commits, langs, weather }), "activity.svg": activity(act), "stats.svg": stats() };
+const files = { "room.svg": room({ commits, langs, weather }), "activity.svg": activity(act), "stats.svg": stats(), "btn-portfolio.svg": button("Visit my portfolio") };
 for (const [name, title] of [["projects", "7+ Projects"], ["activity", "Activity"], ["experience", "Experience"], ["stack", "Stack"]]) files[`h-${name}.svg`] = header(title);
 await mkdir(OUT, { recursive: true });
 await Promise.all(Object.entries(files).map(([name, body]) => writeFile(new URL(name, OUT), body)));

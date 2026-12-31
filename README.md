@@ -10,6 +10,8 @@ I build web platforms end to end: Next.js interfaces, Node.js APIs, and the serv
 
 **Open to full stack and frontend roles, and freelance projects.**
 
+<a href="https://ansh23092002.vercel.app/"><img src="assets/readme/btn-portfolio.svg" height="60" alt="Visit my portfolio" /></a>
+
 [Email](mailto:anshsharma7400@gmail.com) · [LinkedIn](https://linkedin.com/in/ansh-sharma) · [Resume (PDF)](public/resume.pdf)
 
 <img src="assets/readme/stats.svg" width="100%" alt="45% faster first load on the CGMSC platform, 35% less API traffic on FuelTrack, 7+ products live, 2+ years full-time experience" />
